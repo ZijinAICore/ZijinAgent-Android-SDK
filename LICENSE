@@ -1,0 +1,32 @@
+ZijinAgent Android SDK 授权范围
+
+本说明同时适用于公开代码仓库及配套 SDK 发行包。请按文件来源和用途分别判断适用条款。
+
+一、Demo 自有源码
+
+紫金语音有权许可的 Demo 自有源代码，包括 demo/app/src/main/java/ 下的自有代码、
+自有 XML 布局及自有构建脚本，按 Apache License, Version 2.0 授权。
+完整条款随包提供，见 legal/licenses/APACHE-2.0.txt，亦可查阅
+https://www.apache.org/licenses/LICENSE-2.0 。
+
+该授权不扩展至同一目录内的 SDK 二进制、模型、凭据、商标、标志、图片、提示音
+或另有许可声明的第三方内容。修改和分发示例时请按适用许可保留声明。
+
+二、商业 SDK 和模型
+
+下列文件适用紫金语音商业 SDK 授权协议，不在上述 Demo 开源授权范围内。
+
+  demo/app/libs/ZijinAgentSDK-release.aar
+  demo/app/src/main/assets/zijin_agent_*.bin
+  sdk/ZijinAgentSDK-release.aar 和 model/ 下的模型副本（完整发行包）
+
+AAR 内的紫金语音自有代码和原生库适用同一商业授权范围。
+评估、部署、商用、设备数量、期限和再分发权限以你与紫金语音约定的有效协议为准。
+本说明不替代该协议，也未另行授予上述权利。若尚未取得适用授权或无法确定范围，
+请在使用或分发前联系紫金语音确认。取得激活凭据不等同于获得再分发权。
+
+三、第三方内容
+
+第三方组件、Gradle Wrapper 及带有第三方声明的文件保留各自的版权和许可。
+例如，部分布局保留 Picovoice 的版权声明。组件索引见 legal/THIRD_PARTY_NOTICES.txt，
+相关原文见 legal/licenses/。本说明不限制第三方许可直接授予的权利。
