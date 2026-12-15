@@ -1,0 +1,886 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5"
+    tools:context=".MainActivity">
+
+    <!-- Screen 1: Loading Overlay -->
+    <LinearLayout
+        android:id="@+id/loading_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:visibility="visible">
+
+        <ProgressBar
+            android:id="@+id/loading_progress_bar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="250dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:max="100"
+            android:progress="0" />
+
+        <TextView
+            android:id="@+id/loading_status_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="首次使用，正在准备核心资源..."
+            android:textColor="#424242"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <!-- Screen 2: Wake Word Input -->
+    <LinearLayout
+        android:id="@+id/input_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="设置您的专属唤醒词"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#1976D2"
+            android:layout_marginBottom="32dp"/>
+
+        <EditText
+            android:id="@+id/wake_word_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="默认唤醒词小福小福"
+            android:inputType="text"
+            android:maxLines="1"
+            android:padding="16dp"
+            android:background="@drawable/edit_text_background"
+            android:textSize="16sp"/>
+
+        <Button
+            android:id="@+id/next_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="下一步"
+            android:background="@drawable/button_background"
+            android:textColor="@android:color/white"
+            android:padding="16dp"/>
+    </LinearLayout>
+
+    <!-- Screen 3: Recording & Calibration -->
+    <LinearLayout
+        android:id="@+id/recording_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/recording_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="录制您的唤醒词"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#1976D2"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:id="@+id/recording_status_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="请准备录制第 1 段"
+            android:textSize="16sp"
+            android:textColor="#424242"
+            android:layout_marginBottom="48dp"/>
+
+        <!-- 【核心修改】使用新的 selector 作为背景 -->
+        <ImageButton
+            android:id="@+id/record_button"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:src="@drawable/ic_touch_to_record"
+            android:background="@drawable/selector_record_button"
+            android:scaleType="centerInside"
+            android:padding="40dp"
+            android:elevation="8dp"
+            android:stateListAnimator="@null"
+            android:contentDescription="Record Wake Word"/>
+
+
+
+    </LinearLayout>
+
+    <!-- 新增：模式选择页面 - Material Design 3 风格 -->
+    <LinearLayout
+        android:id="@+id/mode_selection_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#F9F9F9"
+        android:visibility="gone">
+
+        <!-- 顶部状态栏 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@drawable/status_bar_background"
+            android:padding="12dp"
+            android:elevation="4dp"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="✓"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:layout_marginEnd="8dp"/>
+
+                <TextView
+                    android:id="@+id/status_sdk"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SDK: Initialized"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center_vertical|end">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="✓"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:layout_marginEnd="8dp"/>
+
+                <TextView
+                    android:id="@+id/status_license"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="License: Active"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- 中部卡片区域：用 ScrollView 包裹，避免接电脑显示器时 weight 分到 0 高度导致四宫格不可见 -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:minHeight="320dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:minHeight="320dp"
+                android:gravity="center_vertical">
+
+            <!-- 从上到下 3 个模式：连续唤醒 -> 单轮对话 -> 一唤醒多指令 -->
+            <LinearLayout
+                android:id="@+id/btn_mode_wake_only"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/mode_card_selector"
+                android:padding="16dp"
+                android:elevation="2dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📊"
+                    android:textSize="40sp"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="连续唤醒"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#121212"
+                    android:layout_marginBottom="6dp"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="对应原模式：唤醒压测"
+                    android:textSize="12sp"
+                    android:textColor="#666666"
+                    android:lineSpacingExtra="2dp"
+                    android:gravity="center"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btn_mode_single"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/mode_card_selector"
+                android:padding="16dp"
+                android:elevation="2dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="💬"
+                    android:textSize="40sp"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="单轮对话"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#121212"
+                    android:layout_marginBottom="6dp"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="对应原模式：标准双工"
+                    android:textSize="12sp"
+                    android:textColor="#666666"
+                    android:lineSpacingExtra="2dp"
+                    android:gravity="center"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btn_mode_continuous"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/mode_card_selector"
+                android:padding="16dp"
+                android:elevation="2dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🔄"
+                    android:textSize="40sp"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="一唤醒多指令"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#121212"
+                    android:layout_marginBottom="6dp"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="对应原模式：持续监听"
+                    android:textSize="12sp"
+                    android:textColor="#666666"
+                    android:lineSpacingExtra="2dp"
+                    android:gravity="center"/>
+            </LinearLayout>
+
+            <!-- One-Shot 暂时隐藏，仅保留 ID 兼容已有代码 -->
+            <LinearLayout
+                android:id="@+id/btn_mode_oneshot"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone"
+                android:clickable="false"
+                android:focusable="false" />
+
+            <!-- 返回按钮 -->
+            <Button
+                android:id="@+id/btn_back_to_setting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="返回修改唤醒词"
+                android:backgroundTint="#888888"
+                android:layout_marginTop="16dp"
+                android:layout_gravity="center_horizontal"/>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- 底部浮动日志面板（模式选择页隐藏，让出空间给四宫格；监听页有独立日志区） -->
+        <LinearLayout
+            android:id="@+id/log_panel"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:background="@drawable/log_panel_background"
+            android:elevation="8dp"
+            android:maxHeight="300dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="12dp"
+                android:gravity="center_vertical"
+                android:background="#E0E0E0">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="运行记录"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#121212"/>
+
+                <Button
+                    android:id="@+id/btn_clear_log"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="清空日志"
+                    android:textSize="12sp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:background="@drawable/button_background"
+                    android:textColor="#FFFFFF"/>
+            </LinearLayout>
+
+            <ScrollView
+                android:id="@+id/log_scroll_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fillViewport="true">
+
+                <TextView
+                    android:id="@+id/log_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:fontFamily="monospace"
+                    android:textSize="12sp"
+                    android:textColor="#333333"
+                    android:lineSpacingExtra="4dp"
+                    android:textIsSelectable="true"
+                    android:text="请选择上方交互模式开始使用\n许可证状态见顶部导航栏"/>
+            </ScrollView>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Screen 4: Final Listening View -->
+    <RelativeLayout
+        android:id="@+id/listening_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FFFFFF"
+        android:visibility="gone">
+
+        <!-- 中央内容区域：固定在底部运行记录栏上方，紧凑排布确保首屏完整显示全部操作按钮 -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@+id/listening_log_panel"
+            android:fillViewport="true"
+            android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="12dp">
+
+            <!-- 状态图标容器，预留 1.15x 缩放余量避免动画裁切 -->
+            <FrameLayout
+                android:layout_width="136dp"
+                android:layout_height="136dp"
+                android:layout_marginBottom="12dp"
+                android:gravity="center">
+
+                <!-- 统一的状态图标 -->
+                <ImageView
+                    android:id="@+id/status_icon_view"
+                    android:layout_width="116dp"
+                    android:layout_height="116dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_microphone_background" />
+
+            </FrameLayout>
+
+            <!-- 监听提示文本 -->
+            <TextView
+                android:id="@+id/listening_hint_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="正在聆听唤醒词..."
+                android:textSize="16sp"
+                android:textColor="#1976D2"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:alpha="1.0"
+                android:background="@drawable/hint_text_background"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- 指令引导区 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="14dp">
+
+                <!-- 唤醒词提示卡片 -->
+                <LinearLayout
+                    android:id="@+id/wake_word_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/wake_word_card_background"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="当前唤醒词"
+                        android:textSize="13sp"
+                        android:textColor="#9C27B0"
+                        android:layout_marginBottom="4dp"/>
+
+                    <TextView
+                        android:id="@+id/wake_word_display"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="试试说：'小福小福'"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#7B1FA2"
+                        android:gravity="center"/>
+                </LinearLayout>
+
+                <!-- 命令词标签滚动区 -->
+                <LinearLayout
+                    android:id="@+id/command_tags_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="您可以这样说："
+                        android:textSize="13sp"
+                        android:textColor="#666666"
+                        android:layout_marginBottom="6dp"
+                        android:layout_gravity="start"/>
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scrollbars="none"
+                        android:fadeScrollbars="false">
+
+                        <LinearLayout
+                            android:id="@+id/command_tags_layout"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingEnd="16dp">
+
+                            <!-- 命令词标签将通过代码动态添加 -->
+
+                        </LinearLayout>
+                    </HorizontalScrollView>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- 底部操作区：紧跟唤醒词卡片下方，首屏直接可见 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="6dp">
+
+                <Button
+                    android:id="@+id/btn_reselect_mode"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="44dp"
+                    android:layout_weight="1"
+                    android:text="切换模式"
+                    android:textSize="14sp"
+                    android:layout_marginEnd="8dp"/>
+
+                <Button
+                    android:id="@+id/change_wake_word_button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="44dp"
+                    android:layout_weight="1"
+                    android:text="重设唤醒词"
+                    android:textSize="14sp"
+                    android:layout_marginStart="8dp"/>
+
+            </LinearLayout>
+
+            <!-- 命令执行状态显示 -->
+            <TextView
+                android:id="@+id/command_status_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text=""
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32"
+                android:gravity="center"
+                android:visibility="gone"
+                android:background="@drawable/hint_text_background"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"/>
+
+        </LinearLayout>
+        </ScrollView>
+
+        <!-- 右上角帮助图标（置于 ScrollView 之后，保证点击事件始终优先响应） -->
+        <ImageButton
+            android:id="@+id/btn_help"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="12dp"
+            android:src="@android:drawable/ic_menu_help"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="帮助"
+            android:elevation="4dp"/>
+
+        <!-- 底部日志面板（可折叠） -->
+        <LinearLayout
+            android:id="@+id/listening_log_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:orientation="vertical"
+            android:background="@android:color/transparent"
+            android:elevation="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="0dp"
+                android:gravity="center_vertical"
+                android:background="@android:color/transparent">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="运行记录"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#121212"
+                    android:visibility="gone"/>
+
+                <Button
+                    android:id="@+id/btn_toggle_log_listening"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="展开"
+                    android:textSize="12sp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:background="@drawable/button_background"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginEnd="8dp"/>
+
+                <Button
+                    android:id="@+id/btn_clear_log_listening"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="清空日志"
+                    android:textSize="12sp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:background="@drawable/button_background"
+                    android:textColor="#FFFFFF"
+                    android:visibility="gone"/>
+            </LinearLayout>
+
+            <ScrollView
+                android:id="@+id/listening_log_scroll_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:visibility="gone"
+                android:fillViewport="true">
+
+                <TextView
+                    android:id="@+id/listening_log_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:fontFamily="monospace"
+                    android:textSize="12sp"
+                    android:textColor="#333333"
+                    android:lineSpacingExtra="4dp"
+                    android:textIsSelectable="true"
+                    android:text=""/>
+            </ScrollView>
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <!-- 【新增】专业的成功/失败提示覆盖层 -->
+    <FrameLayout
+        android:id="@+id/result_overlay_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- 提示卡片 -->
+        <LinearLayout
+            android:id="@+id/result_card"
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:background="@drawable/result_card_background"
+            android:padding="32dp"
+            android:elevation="16dp"
+            android:alpha="0.0"
+            android:scaleX="0.8"
+            android:scaleY="0.8">
+
+            <!-- 成功图标 -->
+            <ImageView
+                android:id="@+id/result_icon"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="24dp"
+                android:src="@drawable/ic_success_checkmark"
+                android:background="@drawable/result_icon_background"
+                android:padding="16dp"
+                android:scaleType="centerInside"/>
+
+            <!-- 标题文本 -->
+            <TextView
+                android:id="@+id/result_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="16dp"
+                android:text="校准成功！"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32"/>
+
+            <!-- 描述文本 -->
+            <TextView
+                android:id="@+id/result_description"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="32dp"
+                android:text="您的唤醒词已成功校准，即将进入监听模式"
+                android:textSize="16sp"
+                android:textColor="#666666"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp"/>
+
+            <!-- 确认按钮 -->
+            <Button
+                android:id="@+id/result_confirm_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="知道了"
+                android:background="@drawable/button_background"
+                android:textColor="@android:color/white"
+                android:padding="16dp"
+                android:textSize="16sp"/>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- 帮助浮层 -->
+    <FrameLayout
+        android:id="@+id/help_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- 帮助卡片 -->
+        <LinearLayout
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:background="@drawable/help_overlay_background"
+            android:padding="24dp"
+            android:elevation="16dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <!-- 标题和关闭按钮 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="使用帮助"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#121212"/>
+
+                <Button
+                    android:id="@+id/btn_close_help"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="✕"
+                    android:textSize="18sp"
+                    android:textColor="#666666"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="8dp"/>
+            </LinearLayout>
+
+            <!-- 唤醒词提示 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="唤醒词提示："
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#666666"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/help_wake_word_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="唤醒词：小福小福"
+                android:textSize="16sp"
+                android:textColor="#121212"
+                android:layout_marginBottom="16dp"
+                android:padding="12dp"
+                android:background="#E0E0E0"
+                android:gravity="center"/>
+
+            <!-- 命令词列表 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="可用命令词："
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#666666"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/help_command_words"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="命令词列表"
+                android:textSize="16sp"
+                android:textColor="#121212"
+                android:padding="12dp"
+                android:background="#E0E0E0"
+                android:gravity="center"/>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</FrameLayout>

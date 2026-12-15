@@ -1,0 +1,15 @@
+.DS_Store
+.idea/
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+*.zip
+*.iml
+!demo/app/libs/ZijinAgentSDK-release.aar
+!demo/app/src/main/assets/*.bin
+!demo/app/src/main/assets/du.mp3
+!demo/gradle/wrapper/gradle-wrapper.jar

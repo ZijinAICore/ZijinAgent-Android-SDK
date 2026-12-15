@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">紫金语音</string>
+    <string name="keyword_label">Keyword</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="footer">xiaojie</string>
+</resources>

@@ -1,0 +1,45 @@
+ZijinAgent Android SDK and Demo
+Third-party notices
+
+Keep this directory together with the SDK, model files and Demo. The notices
+below concern third-party components. They do not grant rights to the
+ZijinAgent SDK, models or other proprietary assets.
+
+licenses/APACHE-2.0.txt
+  Apache License 2.0. Components include sherpa-onnx, kaldi-native-fbank,
+  kaldi-decoder, kaldifst, OpenFst and simple-sentencepiece. The Android SDK
+  integrates a customized build. For kaldifst, authors or their employers
+  own their individual contributions as recorded in the upstream git history.
+  AndroidX and Material Components for Android are dependencies of the Demo.
+  The Demo includes the Gradle wrapper and adapted layout resources:
+  keyword_spinner_item.xml, Copyright 2021 Picovoice Inc.
+  activity_main_formal.xml, Copyright 2021-2023 Picovoice Inc.
+
+licenses/EIGEN-LICENSES.txt
+  Eigen 3.4.0. Combined upstream COPYING files, including MPL 2.0 and
+  additional terms for specific files. Source distribution:
+  https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz
+
+licenses/KISSFFT-LICENSE.txt
+  Kiss FFT, Copyright (c) 2003-2010 Mark Borgerding. BSD-3-Clause.
+
+licenses/NLOHMANN-JSON-LICENSE.txt
+  JSON for Modern C++ 3.12.0, Copyright (c) 2013-2025 Niels Lohmann. MIT.
+
+licenses/ONNXRUNTIME-LICENSE.txt
+  ONNX Runtime 1.17.1, Copyright (c) Microsoft Corporation. MIT.
+  The distributed runtime is customized for Android and uses a reduced
+  operator set. https://github.com/microsoft/onnxruntime/tree/v1.17.1
+
+licenses/ONNXRUNTIME-THIRD-PARTY-NOTICES.txt
+  Upstream ThirdPartyNotices.txt for ONNX Runtime 1.17.1. This upstream
+  inventory also describes optional components.
+
+licenses/OPENSSL-LICENSE.txt
+  OpenSSL 1.1.1t, OpenSSL and original SSLeay licenses.
+  https://github.com/openssl/openssl/tree/OpenSSL_1_1_1t
+  This product includes software developed by the OpenSSL Project
+  for use in the OpenSSL Toolkit (http://www.openssl.org/).
+  This product includes cryptographic software written by Eric Young
+  (eay@cryptsoft.com).
+  This product includes software written by Tim Hudson (tjh@cryptsoft.com).

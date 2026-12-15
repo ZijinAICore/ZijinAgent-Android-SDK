@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 按下状态 - 深蓝色，稍微缩小 -->
+    <item android:state_pressed="true">
+        <shape android:shape="oval">
+            <solid android:color="#1565C0"/>
+            <stroke android:width="3dp" android:color="#0D47A1"/>
+        </shape>
+    </item>
+    
+    <!-- 正常状态 - 蓝色渐变背景 -->
+    <item android:state_enabled="true">
+        <shape android:shape="oval">
+            <gradient 
+                android:type="radial"
+                android:gradientRadius="90dp"
+                android:startColor="#42A5F5"
+                android:centerColor="#1976D2"
+                android:endColor="#1565C0"/>
+            <stroke android:width="2dp" android:color="#0D47A1"/>
+        </shape>
+    </item>
+    
+    <!-- 禁用状态 - 灰色 -->
+    <item android:state_enabled="false">
+        <shape android:shape="oval">
+            <solid android:color="#BDBDBD"/>
+            <stroke android:width="2dp" android:color="#9E9E9E"/>
+        </shape>
+    </item>
+</selector>

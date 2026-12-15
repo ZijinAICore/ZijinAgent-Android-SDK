@@ -1,0 +1,79 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+def productVersionFile = rootProject.file('VERSION')
+if (!productVersionFile.isFile()) {
+    throw new GradleException('Missing VERSION file')
+}
+def productVersion = productVersionFile.text.trim()
+if (!(productVersion ==~ /\d+\.\d+\.\d+/)) {
+    throw new GradleException("VERSION must use semantic versioning: ${productVersion}")
+}
+def productVersionParts = productVersion.tokenize('.').collect { it.toInteger() }
+if (productVersionParts.any { it > 99 }) {
+    throw new GradleException("Each VERSION component must be between 0 and 99: ${productVersion}")
+}
+def productVersionCode = productVersionParts[0] * 10000 +
+        productVersionParts[1] * 100 + productVersionParts[2]
+
+android {
+    namespace 'com.zijin.sdk.agent'
+    compileSdk 32
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    defaultConfig {
+        applicationId "com.zijin.sdk.agent"
+        minSdk 21
+        targetSdk 32
+        versionCode productVersionCode
+        versionName productVersion
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        def localProps = new Properties()
+        def lpFile = rootProject.file('local.properties')
+        if (lpFile.exists()) {
+            lpFile.withInputStream { localProps.load(it) }
+        }
+        def zijinAccessKey = localProps.getProperty('zijin.activation.access.key', '')
+        def escaped = zijinAccessKey.replace('\\', '\\\\').replace('"', '\\"')
+        buildConfigField 'String', 'ZIJIN_ACTIVATION_ACCESS_KEY', "\"${escaped}\""
+    }
+
+    // 性能关键：在 Android Studio Build Variants 中选择 release 再运行/打包
+    // release 使用 debug 签名，便于在 IDE 直接运行；正式发布时可改为自己的 release 密钥
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+}
+
+dependencies {
+
+    implementation 'androidx.core:core-ktx:1.7.0'
+    implementation 'androidx.appcompat:appcompat:1.5.1'
+    implementation 'com.google.android.material:material:1.7.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.4'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.0'
+    
+    // Demo app uses the released AAR placed in `app/libs/` (what users receive).
+    // `flatDir { dirs 'app/libs' }` is declared in settings.gradle.
+    implementation(name: 'ZijinAgentSDK-release', ext: 'aar')
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 第一层：灰色的圆形背景 -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#E0E0E0"/> <!-- 一个中性的浅灰色 -->
+            <size android:width="150dp" android:height="150dp"/>
+        </shape>
+    </item>
+
+    <!-- 第二层：居中的话筒图标 -->
+    <item
+        android:drawable="@drawable/ic_microphone"
+        android:gravity="center"
+        android:width="70dp"
+        android:height="70dp"
+        />
+
+</layer-list>
